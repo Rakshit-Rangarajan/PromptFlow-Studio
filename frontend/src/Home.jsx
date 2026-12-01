@@ -146,7 +146,7 @@ export function Home({ onLaunchIde, onOpenTemplates }) {
             <h1>Visualize. Connect. Orchestrate.</h1>
             <p>
               PromptFlow Studio is a visual playground for designing, debugging, and compiling agentic AI pipelines.
-              Drag nodes, draw connections, and turn complex graphs into production-ready Python SDK code.
+              Drag nodes, draw connections, and turn graphs into JavaScript modules.
             </p>
             <div className="hero-actions">
               <button className="btn-primary" onClick={onLaunchIde}>
@@ -308,7 +308,7 @@ export function Home({ onLaunchIde, onOpenTemplates }) {
             <article className="feature-card">
               <div className="feature-icon-wrapper"><Braces size={20} /></div>
               <h3>One-Click SDK Compilation</h3>
-              <p>Convert your visual pipeline graph into standard, production-ready Python SDK code. Run natively in any Python application.</p>
+              <p>Export your visual pipeline graph as a JavaScript ES module for integration with the PromptFlow backend.</p>
             </article>
 
             <article className="feature-card">

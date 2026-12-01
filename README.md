@@ -24,7 +24,7 @@
 
 ## Overview
 
-PromptFlow Studio is a visual AI workflow studio for designing prompt pipelines, connecting nodes, testing agent behavior, and compiling graphs into Python SDK-ready output.
+PromptFlow Studio is a visual AI workflow studio for designing prompt pipelines, connecting nodes, testing agent behavior, and compiling graphs into JavaScript modules.
 
 It combines two experiences in one:
 
@@ -49,7 +49,7 @@ Click here to open the hosted preview:
 - Supports templates and a blank canvas workflow
 - Lets you configure providers and databases from runtime settings
 - Runs workflow execution with feedback and issue detection
-- Compiles graph logic into Python SDK-oriented output
+- Compiles graph logic into a JavaScript module for integration
 - Uses a landing page to introduce the product before the studio opens
 
 ## How It Works
@@ -64,7 +64,7 @@ flowchart LR
   D --> G[Compile SDK]
   E --> H[Providers and Databases]
   F --> I[Backend Runtime APIs]
-  G --> J[Python SDK Output]
+  G --> J[JavaScript Module]
 ```
 
 ### Runtime flow
@@ -104,7 +104,7 @@ flowchart LR
 
 ### 5. Compile
 
-- Use compile to turn the graph into Python SDK-oriented output.
+- Select Compile to generate a JavaScript ES module from the graph.
 - This bridges the visual workflow and implementation layer.
 
 ## Key Features
