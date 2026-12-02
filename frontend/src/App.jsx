@@ -122,6 +122,20 @@ const navItems = [
   { id: "settings", label: "Settings" }
 ];
 
+const starterWorkflow = {
+  name: "No-key starter",
+  description: "Turn a sample project name into a release note. Runs with the local Studio backend and needs no model provider or API key.",
+  nodes: normalizeNodes([
+    { id: "starter-input", type: "input", label: "Project name", position: { x: 80, y: 150 }, inputs: [], outputs: [{ id: "value", label: "value" }], data: { key: "project", value: "Orbit" } },
+    { id: "starter-prompt", type: "prompt", label: "Format the release note", position: { x: 380, y: 150 }, inputs: [{ id: "input", label: "input" }], outputs: [{ id: "prompt", label: "prompt" }], data: { template: "Release note: {{input}} is ready for review." } },
+    { id: "starter-output", type: "output", label: "Release note", position: { x: 680, y: 150 }, inputs: [{ id: "input", label: "input" }], outputs: [], data: {} }
+  ]),
+  links: [
+    { id: "starter-link-1", sourceNode: "starter-input", sourcePort: "value", targetNode: "starter-prompt", targetPort: "input", active: true },
+    { id: "starter-link-2", sourceNode: "starter-prompt", sourcePort: "prompt", targetNode: "starter-output", targetPort: "input", active: true }
+  ]
+};
+
 const workflowTemplates = [
   {
     name: "Blank Agent",
@@ -197,7 +211,8 @@ const workflowTemplates = [
       { id: "ch-l2", sourceNode: "prompt-1", sourcePort: "prompt", targetNode: "llm-1", targetPort: "prompt", active: true },
       { id: "ch-l3", sourceNode: "llm-1", sourcePort: "completion", targetNode: "output-1", targetPort: "input", active: true }
     ]
-  }
+  },
+  starterWorkflow
 ];
 
 const defaultRuntime = {
@@ -1711,6 +1726,7 @@ export function App() {
     setTempName(template.name || "New Workflow");
     setSelectedId(template.nodes[0]?.id || null);
     setSelectedLinkId(null);
+    setCompiledCode("");
     setViewport({ x: 16, y: 30, scale: 0.52 });
     setActiveView("ide");
     setStatus(`${template.name} template loaded.`);
@@ -2307,7 +2323,7 @@ Be helpful, professional, and keep the output focused on the JSON structure only
   }
 
   function downloadSdk() {
-    const code = compiledCode || compileGraphToSdk(buildGraphPayload(graphName, graphNodes, links));
+    const code = compileGraphToSdk(buildGraphPayload(graphName, graphNodes, links));
     const url = URL.createObjectURL(new Blob([code], { type: "text/javascript" }));
     const anchor = document.createElement("a");
     anchor.href = url;
@@ -2452,6 +2468,7 @@ Be helpful, professional, and keep the output focused on the JSON structure only
       {activeView === "home" ? (
         <Home
           onLaunchIde={() => setActiveView("ide")}
+          onOpenStarter={() => applyTemplate(starterWorkflow)}
           onOpenTemplates={() => setActiveView("templates")}
         />
       ) : activeView === "ide" ? (
@@ -2526,7 +2543,7 @@ Be helpful, professional, and keep the output focused on the JSON structure only
             <Waypoints size={14} /> Tidy Up
           </button>
           <button onClick={saveGraph}><Save size={16} /></button>
-          <button onClick={downloadSdk}><Download size={16} /></button>
+          <button onClick={downloadSdk} aria-label="Download JavaScript module" title="Download JavaScript module"><Download size={16} /></button>
           <button title="Delete selected connection" disabled={!selectedLinkId} onClick={deleteSelectedLink}><Link2Off size={16} /></button>
         </div>
         <div

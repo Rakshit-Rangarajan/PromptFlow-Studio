@@ -24,7 +24,28 @@
 
 ## Overview
 
-PromptFlow Studio is a visual AI workflow studio for designing prompt pipelines, connecting nodes, testing agent behavior, and compiling graphs into Python SDK-ready output.
+PromptFlow Studio is a visual workflow studio for connecting prompt, model, and data steps, inspecting execution, and exporting JavaScript modules.
+
+### Try the no-key starter
+
+1. Start both the frontend and the local backend using the [quick start](#quick-start).
+2. On Home, select **Try the no-key starter**. The canvas opens a three-node workflow that turns the sample project name into a release note.
+3. Select **Execute workflow**. The output is `Release note: Orbit is ready for review.` Edit the project name in the input node and run it again to see the change.
+4. Select **Compile** to inspect the generated code, then use **Download JavaScript module** to save it.
+
+![PromptFlow Studio's no-key starter with all three nodes complete and a release note in the execution trace](Docs/no-key-starter.png)
+
+The template needs no model provider, API key, or MongoDB instance. The Studio executes it through the local FastAPI server. The exported module runs independently because the example only formats text.
+
+```javascript
+import { PromptFlowPipeline } from "./promptflow-pipeline.mjs";
+
+const result = await new PromptFlowPipeline().run({ project: "Aurora" });
+console.log(result["starter-output"]);
+// Release note: Aurora is ready for review.
+```
+
+Use the downloaded `.js` as an ES module in your project, or rename it to `.mjs` to run this example directly in Node.js.
 
 It combines two experiences in one:
 
@@ -49,7 +70,7 @@ Click here to open the hosted preview:
 - Supports templates and a blank canvas workflow
 - Lets you configure providers and databases from runtime settings
 - Runs workflow execution with feedback and issue detection
-- Compiles graph logic into Python SDK-oriented output
+- Compiles graph logic into a JavaScript ES module
 - Uses a landing page to introduce the product before the studio opens
 
 ## How It Works
@@ -64,7 +85,7 @@ flowchart LR
   D --> G[Compile SDK]
   E --> H[Providers and Databases]
   F --> I[Backend Runtime APIs]
-  G --> J[Python SDK Output]
+  G --> J[JavaScript ES Module]
 ```
 
 ### Runtime flow
@@ -74,7 +95,7 @@ flowchart LR
 3. You create a new workflow or load a template.
 4. You connect nodes such as input, prompt, LLM, router, vector search, and output.
 5. You configure providers and databases in Settings.
-6. You run the workflow or compile it into SDK-style output.
+6. Run the workflow and compile it into a JavaScript module.
 
 ## How To Use It
 
@@ -104,7 +125,7 @@ flowchart LR
 
 ### 5. Compile
 
-- Use compile to turn the graph into Python SDK-oriented output.
+- Use **Compile** to turn the graph into a JavaScript ES module.
 - This bridges the visual workflow and implementation layer.
 
 ## Key Features
